@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Waterfall Inspector Panel</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header class="toolbar" role="banner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <h1>Waterfall Inspector</h1>
+        <span class="tag" title="Estimated where the browser value is unavailable">
+          computed / estimated priority
+        </span>
+      </div>
+      <div class="toolbar-actions">
+        <label class="field">
+          <span class="field-label">Filter</span>
+          <input
+            id="filter"
+            type="search"
+            placeholder="URL contains…"
+            aria-label="Filter requests by URL"
+          />
+        </label>
+        <label class="field">
+          <span class="field-label">Type</span>
+          <select id="type-filter" aria-label="Filter by resource type">
+            <option value="">All types</option>
+            <option value="document">Document</option>
+            <option value="stylesheet">CSS</option>
+            <option value="script">Script</option>
+            <option value="image">Image</option>
+            <option value="font">Font</option>
+            <option value="xhr">XHR / Fetch</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Sort</span>
+          <select id="sort" aria-label="Sort requests">
+            <option value="time">Start time</option>
+            <option value="priority">Priority</option>
+            <option value="size">Size</option>
+            <option value="duration">Duration</option>
+          </select>
+        </label>
+        <button id="copy-report" class="btn" type="button">Copy report</button>
+        <button id="clear" class="btn btn-ghost" type="button">Clear</button>
+      </div>
+    </header>
+
+    <section class="summary" id="summary" aria-label="Summary statistics"></section>
+
+    <section class="findings" id="findings" aria-label="Detected issues"></section>
+
+    <div class="table-wrap" role="region" aria-label="Request waterfall" tabindex="0">
+      <table class="waterfall" id="table">
+        <thead>
+          <tr>
+            <th scope="col" class="col-name">Name</th>
+            <th scope="col" class="col-type">Type</th>
+            <th scope="col" class="col-prio">Priority</th>
+            <th scope="col" class="col-size">Size</th>
+            <th scope="col" class="col-time">Time</th>
+            <th scope="col" class="col-wf">Waterfall</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="empty" id="empty">
+        Reload the inspected page to capture its network waterfall. Requests
+        appear here as they finish.
+      </p>
+    </div>
+
+    <footer class="legend" id="legend" aria-label="Timing phase legend"></footer>
+
+    <!-- Shared, dependency-free libraries (plain scripts, not modules). -->
+    <script src="lib/format.js"></script>
+    <script src="lib/priority.js"></script>
+    <script src="lib/waterfall.js"></script>
+    <script src="panel.js"></script>
+  </body>
+</html>

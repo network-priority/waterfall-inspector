@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Waterfall Inspector</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>Waterfall Inspector</h1>
+        <p class="sub">Estimated fetch priority &amp; render-blocking analysis</p>
+      </div>
+    </header>
+
+    <section class="actions">
+      <button id="toggle-overlay" class="btn btn-primary" type="button" aria-pressed="false">
+        <span class="btn-label">Show on-page overlay</span>
+      </button>
+      <p class="hint" id="overlay-hint">
+        Injects a draggable panel into the current tab — no DevTools required.
+      </p>
+    </section>
+
+    <section class="stats" aria-label="Quick stats for the current tab">
+      <h2 class="section-title">This tab</h2>
+      <div class="stat-grid" id="stat-grid">
+        <div class="stat"><span class="k">Requests</span><span class="v" id="s-req">—</span></div>
+        <div class="stat"><span class="k">Transferred</span><span class="v" id="s-bytes">—</span></div>
+        <div class="stat"><span class="k">Blocking</span><span class="v" id="s-block">—</span></div>
+        <div class="stat"><span class="k">3rd-party</span><span class="v" id="s-third">—</span></div>
+      </div>
+      <p class="hint" id="stats-note"></p>
+    </section>
+
+    <section class="devtools-tip">
+      <h2 class="section-title">Full waterfall</h2>
+      <p class="hint">
+        Open <b>DevTools</b> (F12 / Cmd+Opt+I) and pick the <b>Waterfall</b> tab
+        for the complete request timeline with timing phases.
+      </p>
+    </section>
+
+    <footer class="foot">
+      <a
+        id="docs-link"
+        class="link"
+        href="https://www.network-priority.com/core-browser-loading-mechanics-priority-queues/understanding-browser-resource-priority-queues/"
+        target="_blank"
+        rel="noopener noreferrer"
+        >How priority is computed →</a
+      >
+      <span class="credit">network-priority.com</span>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

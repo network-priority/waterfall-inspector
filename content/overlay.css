@@ -1,0 +1,243 @@
+/* content/overlay.css — styles for the in-page overlay.
+   Loaded into a shadow root, so selectors stay scoped and cannot leak into
+   (or be overridden by) the host page. */
+
+:host {
+  all: initial;
+  contain: layout style;
+}
+
+.wfi {
+  --moss: #556b2f;
+  --moss-dark: #3d4f22;
+  --gold-soft: #d4a017;
+  --copper: #b87333;
+  --clay: #8b2e2e;
+  --bg: #1f2117;
+  --bg-elev: #2a2e20;
+  --bg-sunken: #171911;
+  --border: #3c4030;
+  --text: #ece8d8;
+  --text-dim: #a7a58f;
+
+  width: 360px;
+  max-width: 92vw;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  font: 12px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.wfi a {
+  color: var(--gold-soft);
+}
+
+/* header (drag handle) */
+.wfi-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: linear-gradient(160deg, var(--moss), var(--moss-dark));
+  color: #fdfbf3;
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+}
+.wfi-title {
+  font-weight: 700;
+  font-size: 12px;
+}
+.wfi-est {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.wfi-spacer {
+  flex: 1;
+}
+.wfi-logo {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  position: relative;
+  flex: none;
+}
+.wfi-logo::after {
+  content: '';
+  position: absolute;
+  inset: 3px 3px auto 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold-soft);
+  box-shadow: 2px 4px 0 -0.5px var(--copper), 0 8px 0 -0.5px var(--gold-soft);
+}
+.wfi-btn {
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  color: #fdfbf3;
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  border-radius: 5px;
+}
+.wfi-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+.wfi-btn:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 1px;
+}
+
+.wfi-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.wfi.collapsed {
+  width: 220px;
+}
+
+/* chips */
+.wfi-chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.wfi-chip {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 5px 8px;
+  display: flex;
+  flex-direction: column;
+}
+.wfi-chip .k {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--text-dim);
+}
+.wfi-chip .v {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* findings */
+.wfi-findings {
+  padding: 8px 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wfi-findings:empty {
+  display: none;
+}
+.wfi-finding {
+  font-size: 11px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border-left: 3px solid var(--gold-soft);
+  background: var(--bg-elev);
+}
+.wfi-finding.warn {
+  border-left-color: var(--copper);
+}
+.wfi-finding.bad {
+  border-left-color: var(--clay);
+}
+.wfi-finding.ok {
+  border-left-color: var(--moss);
+  color: var(--text-dim);
+}
+
+/* list */
+.wfi-list {
+  overflow: auto;
+  padding: 8px 10px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wfi-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'name meta'
+    'bar bar';
+  gap: 2px 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+}
+.wfi-row.block {
+  box-shadow: inset 3px 0 0 var(--clay);
+  padding-left: 6px;
+  margin-left: -6px;
+}
+.wfi-row.late {
+  box-shadow: inset 3px 0 0 var(--copper);
+  padding-left: 6px;
+  margin-left: -6px;
+}
+.wfi-name {
+  grid-area: name;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wfi-meta {
+  grid-area: meta;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wfi-size {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.wfi-badge {
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.wfi-bar {
+  grid-area: bar;
+  position: relative;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--bg-sunken);
+  overflow: hidden;
+}
+.wfi-bar .seg {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+
+.wfi-foot {
+  padding: 8px 10px;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 10px;
+}

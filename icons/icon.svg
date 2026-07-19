@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Waterfall Inspector">
+  <rect x="0" y="0" width="128" height="128" rx="26" ry="26" fill="#556b2f"/>
+  <rect x="0" y="90" width="128" height="38" rx="0" fill="#3d4f22" opacity="0.6"/>
+  <rect x="26" y="31" width="64" height="20" rx="5" fill="#d4a017"/>
+  <rect x="41" y="56" width="59" height="20" rx="5" fill="#b87333"/>
+  <rect x="31" y="81" width="46" height="20" rx="5" fill="#d4a017"/>
+</svg>
